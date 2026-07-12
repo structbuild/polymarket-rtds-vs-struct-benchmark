@@ -1,8 +1,10 @@
 # polymarket-rtds-vs-struct-benchmark
 
-Race Polymarket's public [RTDS](https://docs.polymarket.com/developers/real-time-data-socket) activity feed against the [Struct Trades WebSocket](https://docs.struct.to/websockets/rooms/trades) and measure, per trade, which feed is faster, whether either drops trades, and how reliably mempool sightings confirm on-chain.
+Race Polymarket's public [RTDS](https://docs.polymarket.com/market-data/websocket/rtds#real-time-data-socket) activity feed against the [Struct Trades WebSocket](https://docs.struct.to/websockets/rooms/trades) and measure, per trade, which feed is faster, whether either drops trades, and how reliably mempool sightings confirm on-chain.
 
 Both feeds report the same Polymarket CLOB trades. This tool connects to both from one process, matches every fill by transaction hash on a single clock, and prints the difference.
+
+> **Read the write-up:** [Polymarket RTDS vs Struct Trades WS: A Latency Benchmark](https://www.struct.to/blog/polymarket-rtds-vs-struct-trades-ws) walks through the results across ~15,000 live trades. This repo is the tool that produced them.
 
 ## What it measures
 
@@ -95,9 +97,10 @@ Polymarket's RTDS `activity` topic (`trades` + `orders_matched`) is the public f
 
 ## Learn more
 
+- [Blog: Polymarket RTDS vs Struct Trades WS](https://www.struct.to/blog/polymarket-rtds-vs-struct-trades-ws) — the full benchmark write-up
 - [Struct Trades WebSocket docs](https://docs.struct.to/websockets/rooms/trades)
 - [Struct TypeScript SDK](https://www.npmjs.com/package/@structbuild/sdk)
-- [Polymarket RTDS docs](https://docs.polymarket.com/developers/real-time-data-socket)
+- [Polymarket RTDS docs](https://docs.polymarket.com/market-data/websocket/rtds#real-time-data-socket)
 
 ## License
 
